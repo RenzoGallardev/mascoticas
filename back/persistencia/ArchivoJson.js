@@ -54,9 +54,16 @@ class ArchivoJson {
   }
 
   // Agrega un registro nuevo con un id automático y guarda la lista
+  // El id nuevo es el MAYOR id que ya existe + 1 (así no se repite aunque se hayan eliminado registros)
   async agregar(registro) {
     const lista = await this.leerTodos();
-    registro.id = lista.length + 1;
+    let mayorId = 0;
+    for (const otro of lista) {
+      if (otro.id > mayorId) {
+        mayorId = otro.id;
+      }
+    }
+    registro.id = mayorId + 1;
     lista.push(registro);
     await redis.set(this.nombre, lista);
   }

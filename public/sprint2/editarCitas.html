@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!--
+  RESUMEN: Lo que se ve en "Modificar / eliminar cita": se elige el día, luego la cita, y aparece el formulario con sus datos. Sus botones llaman a métodos del objeto "pantalla" (PantallaEditarCitas, en editarCitas.js).
+
+  ARCHIVO: public/sprint2/editarCitas.html   (2do SPRINT)
+  QUÉ ES:  Interfaz "Modificar cita" y "Eliminar cita"
+           1. Se elige la fecha y se presiona "Ver citas del día".
+           2. Se elige la cita en la lista.
+           3. Aparece el formulario con sus datos.
+              - OK       → guarda los cambios   (HU Modificar cita)
+              - Eliminar → borra la cita         (HU Eliminar cita)
+  SU CÓDIGO: editarCitas.js
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Modificar / eliminar cita · Mascoticas</title>
+  <link rel="stylesheet" href="../comun/estilos.css">
+</head>
+<body>
+  <header id="encabezado"></header>
+  <main>
+    <h1>Modificar / eliminar cita</h1>
+
+    <!-- ===== ELEGIR LA CITA ===== -->
+    <section>
+      <div class="barra">
+        <input id="fechaConsulta" type="date">
+        <button onclick="pantalla.cargarCitas()">Ver citas del día</button>
+        <!-- onchange: al elegir una cita aparece el formulario con sus datos -->
+        <select id="selectCita" onchange="pantalla.elegirCita()"></select>
+      </div>
+    </section>
+
+    <!-- ===== MODIFICAR O ELIMINAR CITA ===== -->
+    <section id="seccionFormulario" hidden>
+      <h2>Datos de la cita</h2>
+      <form id="formulario">
+        <!-- La mascota solo se muestra (no se cambia). No tiene "name", así que no se envía al back. -->
+        <label>Mascota       <input id="textoMascota" disabled></label>
+        <label>Veterinario * <select name="veterinarioId" id="selectVeterinario"></select></label>
+        <label>Tipo de consulta *
+          <select name="tipo">
+            <option value="">-- Seleccione --</option>
+            <option>General</option>
+            <option>Control</option>
+            <option>Vacunación</option>
+            <option>Especialidad</option>
+          </select>
+        </label>
+        <label>Fecha * <input name="fecha" type="date"></label>
+        <label>Hora * (horario laboral)
+          <select name="hora">
+            <option value="">-- Seleccione --</option>
+            <option value="08:00">8:00 am</option>
+            <option value="09:00">9:00 am</option>
+            <option value="10:00">10:00 am</option>
+            <option value="11:00">11:00 am</option>
+            <option value="14:00">2:00 pm</option>
+            <option value="15:00">3:00 pm</option>
+            <option value="16:00">4:00 pm</option>
+            <option value="17:00">5:00 pm</option>
+          </select>
+        </label>
+        <div class="botones">
+          <button type="button" class="principal" onclick="pantalla.modificarCita()">OK</button>
+          <button type="button" onclick="pantalla.eliminarCita()">Eliminar</button>
+          <button type="button" onclick="ayudante.salir()">Salir</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="../comun/comun.js"></script>
+  <script src="editarCitas.js"></script>
+</body>
+</html>

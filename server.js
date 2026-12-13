@@ -26,6 +26,19 @@ const controlEmpleados = new ControlEmpleados();
 const controlCitas = new ControlCitas();
 const controlNotificaciones = new ControlNotificaciones();
 
+// 2do SPRINT: los controles de Modificar y Eliminar (carpeta back/sprint2)
+const ControlEditarClientes = require('./back/sprint2/ControlEditarClientes');
+const ControlEditarMascotas = require('./back/sprint2/ControlEditarMascotas');
+const ControlEditarEmpleados = require('./back/sprint2/ControlEditarEmpleados');
+const ControlEditarCitas = require('./back/sprint2/ControlEditarCitas');
+const ControlEditarNotificaciones = require('./back/sprint2/ControlEditarNotificaciones');
+
+const controlEditarClientes = new ControlEditarClientes();
+const controlEditarMascotas = new ControlEditarMascotas();
+const controlEditarEmpleados = new ControlEditarEmpleados();
+const controlEditarCitas = new ControlEditarCitas();
+const controlEditarNotificaciones = new ControlEditarNotificaciones();
+
 const app = express();
 app.use(express.json()); // convierte los datos que llegan del front en un objeto (queda en req.body)
 
@@ -34,12 +47,14 @@ app.get('/', function (req, res) {
   res.redirect('/inicio/login.html');
 });
 
-// Respuesta cuando alguien que no es secretaria intenta crear algo
+// Respuesta cuando alguien que no es secretaria intenta crear, modificar o eliminar algo
 const SOLO_SECRETARIA = { ok: false, mensaje: 'Acceso permitido solo a usuarios con rol de secretaria' };
 
 /*
  * RUTAS
  *   app.get(...)  = consultar        app.post(...) = crear
+ *   app.put(...)  = modificar        app.delete(...) = eliminar      (2do sprint)
+ *   req.params.id     = el id que va en la dirección (ej: /api/clientes/3  →  id = 3)
  *   req.body          = datos del formulario
  *   req.query         = datos que van en la dirección después del "?"  (ej: /api/clientes?buscar=ana)
  *   req.headers.rol   = rol de quien inició sesión (lo manda el front en cada petición)
@@ -109,6 +124,70 @@ app.post('/api/notificaciones', async function (req, res) {
 
 app.get('/api/notificaciones', async function (req, res) {
   const respuesta = await controlNotificaciones.consultar();
+  res.json(respuesta);
+});
+
+
+// =====================================================================
+// 2do SPRINT: Modificar y Eliminar (todas son solo de la secretaria)
+// =====================================================================
+
+// ---------- HU Modificar cliente ----------
+app.put('/api/clientes/:id', async function (req, res) {
+  if (req.headers.rol != 'secretaria') return res.json(SOLO_SECRETARIA);
+  const respuesta = await controlEditarClientes.modificar(req.params.id, req.body);
+  res.json(respuesta);
+});
+
+// ---------- HU Modificar mascota y HU Eliminar mascota ----------
+app.put('/api/mascotas/:id', async function (req, res) {
+  if (req.headers.rol != 'secretaria') return res.json(SOLO_SECRETARIA);
+  const respuesta = await controlEditarMascotas.modificar(req.params.id, req.body);
+  res.json(respuesta);
+});
+
+app.delete('/api/mascotas/:id', async function (req, res) {
+  if (req.headers.rol != 'secretaria') return res.json(SOLO_SECRETARIA);
+  const respuesta = await controlEditarMascotas.eliminar(req.params.id);
+  res.json(respuesta);
+});
+
+// ---------- HU Modificar empleado y HU Eliminar empleado ----------
+app.put('/api/empleados/:id', async function (req, res) {
+  if (req.headers.rol != 'secretaria') return res.json(SOLO_SECRETARIA);
+  const respuesta = await controlEditarEmpleados.modificar(req.params.id, req.body);
+  res.json(respuesta);
+});
+
+app.delete('/api/empleados/:id', async function (req, res) {
+  if (req.headers.rol != 'secretaria') return res.json(SOLO_SECRETARIA);
+  const respuesta = await controlEditarEmpleados.eliminar(req.params.id);
+  res.json(respuesta);
+});
+
+// ---------- HU Modificar cita y HU Eliminar cita ----------
+app.put('/api/citas/:id', async function (req, res) {
+  if (req.headers.rol != 'secretaria') return res.json(SOLO_SECRETARIA);
+  const respuesta = await controlEditarCitas.modificar(req.params.id, req.body);
+  res.json(respuesta);
+});
+
+app.delete('/api/citas/:id', async function (req, res) {
+  if (req.headers.rol != 'secretaria') return res.json(SOLO_SECRETARIA);
+  const respuesta = await controlEditarCitas.eliminar(req.params.id);
+  res.json(respuesta);
+});
+
+// ---------- HU Modificar notificación y HU Eliminar notificación ----------
+app.put('/api/notificaciones/:id', async function (req, res) {
+  if (req.headers.rol != 'secretaria') return res.json(SOLO_SECRETARIA);
+  const respuesta = await controlEditarNotificaciones.modificar(req.params.id, req.body);
+  res.json(respuesta);
+});
+
+app.delete('/api/notificaciones/:id', async function (req, res) {
+  if (req.headers.rol != 'secretaria') return res.json(SOLO_SECRETARIA);
+  const respuesta = await controlEditarNotificaciones.eliminar(req.params.id);
   res.json(respuesta);
 });
 

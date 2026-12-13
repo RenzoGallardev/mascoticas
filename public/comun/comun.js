@@ -22,9 +22,9 @@ const DIRECCION_BACK = '/api'; // el back está en la misma dirección que la p�
 
 class ConexionBack {
 
-  // metodo: 'GET' (consultar) o 'POST' (crear)
+  // metodo: 'GET' (consultar), 'POST' (crear), 'PUT' (modificar) o 'DELETE' (eliminar)
   // ruta:   ej '/clientes'
-  // datos:  los datos del formulario (solo para POST)
+  // datos:  los datos del formulario (solo para POST y PUT)
   // Devuelve lo que responde el back: { ok, mensaje, datos }
   async enviar(metodo, ruta, datos) {
     const opciones = {
@@ -34,7 +34,7 @@ class ConexionBack {
         'rol': sesion.leerSesion().rol        // le dice al back quién está usando el sistema
       }
     };
-    if (metodo == 'POST') {
+    if (metodo == 'POST' || metodo == 'PUT') {
       opciones.body = JSON.stringify(datos);  // convierte el objeto en texto para enviarlo
     }
 
