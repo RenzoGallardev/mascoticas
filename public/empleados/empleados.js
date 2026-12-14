@@ -80,7 +80,8 @@ class PantallaEmpleados {
       { titulo: 'Apellido', campo: 'apellido' },
       { titulo: 'Rol',      campo: 'rol' },
       { titulo: 'Usuario',  campo: 'usuario' },
-      { titulo: 'Teléfono', campo: 'telefono' }
+      { titulo: 'Teléfono', campo: 'telefono' },
+      { titulo: 'Correo',   campo: 'correo' }
     ]);
   }
 }
